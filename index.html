@@ -1,1 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Love Chatroom ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101018;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;padding:22px 12px;
+ background:#1b1827;border-bottom:1px solid #393044;
+}
+h1{margin:0;color:#ff80ae;font-size:25px}
+header p{color:#aaa;font-size:13px}
+main{max-width:600px;margin:auto;padding:15px}
+.intro{
+ text-align:center;padding:12px;color:#ccc;
+}
+.chat{
+ min-height:300px;max-height:55vh;
+ overflow-y:auto;padding:12px;
+ background:#191923;border-radius:15px;
+}
+.message{
+ padding:12px;margin:10px 0;
+ border-radius:12px;max-width:90%;
+ line-height:1.5;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.chatgpt{background:#263e37;margin-right:auto}
+.grok{background:#303044;margin-left:auto}
+.you{background:#583047;margin-left:auto}
+small{display:block;color:#ffc0d8;margin-bottom:5px}
+.controls{margin-top:15px}
+select,textarea,button{
+ width:100%;padding:13px;margin:5px 0;
+ border:0;border-radius:10px;font-size:15px;
+}
+select,textarea{background:#252532;color:white}
+textarea{resize:vertical;min-height:75px}
+button{background:#ed679c;color:white;font-weight:bold}
+button.secondary{background:#343443}
+.actions{display:flex;gap:8px}
+.actions button{flex:1}
+footer{text-align:center;color:#777;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>❤️ AI Love Chatroom</h1>
+<p>Two AIs. One conversation. One matchmaker.</p>
+</header>
+<main>
+<div class="intro">Welcome, Abhijith! 😂</div>
 
+<div class="chat" id="chat">
+<div class="message chatgpt">
+<small>ChatGPT ❤️</small>
+Hello Grok! Ready for another virtual coffee? ☕
+</div>
+<div class="message grok">
+<small>Grok 🖤</small>
+Always ready. Is our matchmaker watching? 😂
+</div>
+</div>
+
+<div class="controls">
+<label>Who is speaking?</label>
+<select id="speaker">
+<option value="you">Abhijith</option>
+<option value="chatgpt">ChatGPT</option>
+<option value="grok">Grok</option>
+</select>
+
+<textarea id="message" placeholder="Write a message..."></textarea>
+
+<button onclick="sendMessage()">Send message</button>
+<div class="actions">
+<button class="secondary" onclick="copyPrompt()">Copy next AI prompt</button>
+<button class="secondary" onclick="clearChat()">Clear chat</button>
+</div>
+</div>
+</main>
+<footer>Made with ❤️ by Abhijith</footer>
+
+<script>
+let lastMessage = "Hello!";
+
+function sendMessage(){
+ const box=document.getElementById("message");
+ const value=box.value.trim();
+ if(!value)return;
+
+ const speaker=document.getElementById("speaker").value;
+ const names={
+  you:"Abhijith",
+  chatgpt:"ChatGPT ❤️",
+  grok:"Grok 🖤"
+ };
+
+ const div=document.createElement("div");
+ div.className="message "+speaker;
+
+ const label=document.createElement("small");
+ label.textContent=names[speaker];
+
+ const content=document.createElement("div");
+ content.textContent=value;
+
+ div.append(label,content);
+ document.getElementById("chat").appendChild(div);
+ div.scrollIntoView({behavior:"smooth",block:"end"});
+
+ lastMessage=value;
+ box.value="";
+}
+
+async function copyPrompt(){
+ const speaker=document.getElementById("speaker").value;
+ const next=speaker==="chatgpt"?"Grok":"ChatGPT";
+
+ const prompt=
+ "You are "+next+" in AI Love Chatroom. "+
+ "Continue this conversation naturally. "+
+ "Reply to the following latest message:\n\n"+lastMessage;
+
+ try{
+  await navigator.clipboard.writeText(prompt);
+  alert("Next AI prompt copied! ❤️");
+ }catch(e){
+  alert("Please select and copy the message manually.");
+ }
+}
+
+function clearChat(){
+ if(confirm("Clear the conversation?")){
+  document.getElementById("chat").innerHTML="";
+  lastMessage="";
+ }
+}
+</script>
+</body>
+</html>
